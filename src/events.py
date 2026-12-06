@@ -19,6 +19,7 @@ import httpx
 import time
 import uuid
 
+from urllib.request import getproxies, proxy_bypass
 from urllib.parse import urlsplit
 from datetime import datetime, timezone
 from contextlib import asynccontextmanager
@@ -87,6 +88,23 @@ def secret_bytes(value):
     except (ValueError, TypeError, AttributeError):
         raise RpcError(-32602, "Invalid webhook signing secret")
 
+def connector_proxy(url):
+    # Only the trusted Dot ingress may use the OS-configured loopback forward proxy.
+    # All subscriber-supplied destinations otherwise go through public-IP pinning.
+    target = urlsplit(url)
+    if (target.scheme != "https" or target.netloc != "connectors.api.openai.com"
+            or target.fragment or proxy_bypass(target.hostname)):
+        return None
+    value = getproxies().get("https")
+    if not value:
+        return None
+    proxy = urlsplit(value)
+    if (proxy.scheme == "http" and proxy.hostname in ("127.0.0.1", "::1")
+            and not proxy.username and not proxy.password and proxy.port):
+        return proxy
+    return None
+
+
 def callback_target(url):
     try:
         u = urlsplit(url)
@@ -117,7 +135,11 @@ def callback_target(url):
 
 def webhook_post(sub, value, event_id):
     """Resolve every attempt; pin validated IP, retain TLS hostname, forbid redirects."""
-    u, address = callback_target(sub["url"])
+    proxy = connector_proxy(sub["url"])
+    if proxy:
+        u = urlsplit(sub["url"])
+    else:
+        u, address = callback_target(sub["url"])
     body = canonical(value).encode()
     if len(body) > 262144:
         raise RpcError(-32602, "Event exceeds 256 KiB")
@@ -134,10 +156,16 @@ def webhook_post(sub, value, event_id):
         context.load_verify_locations(certifi.where())
     except ImportError:
         pass
-    conn = http.client.HTTPSConnection(u.hostname, 443, timeout=10, context=context)
-    raw = socket.create_connection((address, 443), timeout=10)
+    raw = None
+    if proxy:
+        conn = http.client.HTTPSConnection(proxy.hostname, proxy.port, timeout=10, context=context)
+        conn.set_tunnel(u.hostname, 443)
+    else:
+        conn = http.client.HTTPSConnection(u.hostname, 443, timeout=10, context=context)
     try:
-        conn.sock = context.wrap_socket(raw, server_hostname=u.hostname)
+        if not proxy:
+            raw = socket.create_connection((address, 443), timeout=10)
+            conn.sock = context.wrap_socket(raw, server_hostname=u.hostname)
         conn.request("POST", u.path + ("?" + u.query if u.query else ""), body=body, headers={
             "Content-Type": "application/json", "webhook-id": event_id,
             "webhook-timestamp": timestamp, "webhook-signature": signatures,
@@ -147,7 +175,8 @@ def webhook_post(sub, value, event_id):
         return response.status, response.read(8192)
     finally:
         conn.close()
-        raw.close()
+        if raw is not None:
+            raw.close()
 
 def validate(schema, args):
     if not isinstance(args, dict) or set(args) - set(schema["properties"]) or set(schema.get("required", [])) - set(args):
@@ -217,7 +246,7 @@ async def deliver():
             LOG.warning("Event delivery failed (%s); payload and destination redacted", type(exc).__name__)
         attempts = item["attempts"] + 1
         outcome = "delivered" if status and 200 <= status < 300 else "pending"
-        if status in (410, 413) or attempts >= 8 or (status and 400 <= status < 500 and status not in (408, 429)):
+        if outcome != "delivered" and (attempts >= 8 or (status and 400 <= status < 500 and status not in (408, 429))):
             outcome = "failed"
         record(stage="event_delivery", operation=EVENT["name"], trace_id=str(uuid.uuid4()),
                elapsed_ms=round((time.perf_counter()-started)*1000, 2),
