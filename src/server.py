@@ -114,8 +114,14 @@ def open_job(job_id: str) -> str:
 
 
 @mcp.tool()
-def start_chat(job_id: str, company: str, position: str) -> str:
+def start_chat(job_id: str, company: str, position: str, facts: dict | None = None, rules: dict | None = None) -> str:
     """Initiate contact once after matching job, company and first-contact button."""
+    from application_service import prepare_action
+    if not re.fullmatch(r"[a-zA-Z0-9_~-]+", job_id):
+        raise ValueError("Invalid BOSS job ID")
+    prepared = prepare_action(f"https://www.zhipin.com/job_detail/{job_id}.html",position,company,facts,rules)
+    if prepared["result"] != "reserved":
+        return prepared["result"]
     return job("greet",job_id,company=company,position=position)
 
 

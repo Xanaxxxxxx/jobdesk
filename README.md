@@ -1,4 +1,6 @@
-# BOSS Zhipin MCP
+# JobDesk
+
+JobDesk combines BOSS recruiter conversations with Feishu recruiting forms and a local application ledger. Install with the instructions below, then run `jobdesk connect codex`. The plugin includes BOSS, Feishu and shared batch-planning MCP servers. Batch tools screen postings, reserve attempts against hourly and daily limits, and report verified and pending outcomes by platform. BOSS uses Electron and the Feishu skill works with the signed-in Chrome tab. Feishu stores application records in `~/Library/Application Support/Feishu Applications/`. To enable resume extraction, create `profile.json` there with `{"resume":"/absolute/path/to/resume.pdf"}`. Optional `form_replacements` maps source terms to form-only wording.
 
 A local macOS MCP server for searching internships and reading recruiter conversations on BOSS 直聘. Sign in once in a dedicated Electron window. All job and chat tools use hidden Electron windows, including job details, drafts, sending and first contact. Only the explicit login command opens a visible window.
 

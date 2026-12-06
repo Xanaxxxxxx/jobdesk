@@ -5,8 +5,11 @@ case "${1:-stdio}" in
   connect)
     [[ "$#" == 2 && "$2" == codex ]] || { echo "Usage: boss-mcp connect codex" >&2; exit 2; }
     exec "$root/.venv/bin/python" "$root/src/connect_codex.py" ;;
+  preferences|plan|check) exec "$root/.venv/bin/python" "$root/src/jobdesk_cli.py" "$@" ;;
+  batches) exec "$root/.venv/bin/python" "$root/src/jobdesk_batches.py" ;;
+  feishu) exec "$root/.venv/bin/python" "$root/src/feishu_applications.py" ;;
   login) exec "$root/node_modules/electron/dist/Electron.app/Contents/MacOS/Electron" "$root/src/boss-electron.cjs" login ;;
   stdio) exec "$root/.venv/bin/python" "$root/src/stdio_server.py" ;;
   events) exec "$root/.venv/bin/python" "$root/src/events.py" ;;
-  *) echo "Usage: boss-mcp [login|stdio|events|connect codex]" >&2; exit 2 ;;
+  *) echo "Usage: boss-mcp [login|stdio|batches|feishu|events|connect codex]" >&2; exit 2 ;;
 esac

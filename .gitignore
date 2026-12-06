@@ -10,3 +10,11 @@ electron-profile/
 *.log
 http-token
 .http-token-*
+
+# Local application data and resume attachments
+profile.json
+*.pdf
+*.docx
+*.db
+*.db-wal
+*.db-shm

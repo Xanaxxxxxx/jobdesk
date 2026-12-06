@@ -13,13 +13,18 @@ MARKET = "boss-zhipin-local"
 PLUGIN = "boss-zhipin@" + MARKET
 
 
-def install_launcher():
-    LINK.parent.mkdir(parents=True, exist_ok=True)
+def link_launcher(link, target):
+    link.parent.mkdir(parents=True, exist_ok=True)
     try:
-        LINK.symlink_to(LAUNCHER)
+        link.symlink_to(target)
     except FileExistsError:
-        if LINK.resolve() != LAUNCHER:
-            raise SystemExit(f"Another installation owns {LINK}. Resolve the path before continuing.")
+        if link.resolve() != target.resolve():
+            raise SystemExit(f"Another installation owns {link}. Resolve the path before continuing.")
+
+
+def install_launcher():
+    link_launcher(LINK, LAUNCHER)
+    link_launcher(LINK.with_name("jobdesk"), ROOT / "bin/jobdesk")
 
 
 def connect():

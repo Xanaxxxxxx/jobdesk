@@ -1,6 +1,6 @@
 {
   "name": "boss-zhipin-local",
-  "interface": { "displayName": "BOSS 直聘 MCP" },
+  "interface": { "displayName": "JobDesk" },
   "plugins": [
     {
       "name": "boss-zhipin",

@@ -2,6 +2,7 @@ const {app, BrowserWindow, session} = require('electron');
 const path = require('node:path');
 const fs = require('node:fs');
 const {setTimeout: delay} = require('node:timers/promises');
+const {inspectListing} = require('./listing_status.cjs');
 const {inspectPage} = require('./page-actions.cjs');
 
 const directory = process.env.BOSS_DATA_DIR || path.join(require('node:os').homedir(), 'Library', 'Application Support', 'boss-zhipin-mcp');
@@ -15,7 +16,7 @@ const origin = 'https://www.zhipin.com';
 
 async function run() {
   const params = login ? {} : JSON.parse(fs.readFileSync(0, 'utf8') || '{}');
-  const ses = session.fromPartition('persist:boss');
+  const ses = session.fromPartition(mode==='listing_status' && params.platform==='feishu' ? 'jobdesk-public-feishu' : 'persist:boss');
   ses.setPermissionRequestHandler((_contents, _permission, cb) => cb(false));
   const win = new BrowserWindow({show:login, focusable:login, width:1160, height:800,
     webPreferences:{session:ses, sandbox:true, contextIsolation:true, nodeIntegration:false, backgroundThrottling:false}});
@@ -34,6 +35,24 @@ async function run() {
   if (['detail','greet'].includes(mode)) {
     if (!/^[\w~-]+$/.test(params.job_id)) throw new Error('invalid job');
     url.pathname='/job_detail/'+params.job_id+'.html';
+  }
+  if (mode==='listing_status') {
+    const listing = new URL(params.url);
+    const boss = listing.origin===origin && /^\/job_detail\/[\w~-]+\.html$/.test(listing.pathname);
+    const feishu = listing.protocol==='https:' && /^[a-z0-9-]+\.jobs\.feishu\.cn$/.test(listing.host) && /^\/[^/]+\/position\/\d+\/detail$/.test(listing.pathname);
+    if (!(boss || feishu) || listing.username || listing.password) throw Error('invalid listing');
+    await win.loadURL(listing.href);
+    const args=JSON.stringify({url:listing.href,platform:boss?'boss':'feishu'});
+    const deadline=Date.now()+12000;
+    let result;
+    do {
+      result=await win.webContents.executeJavaScript('('+inspectListing.toString()+')('+args+')');
+      if(result.state!=='unknown') break;
+      await delay(350);
+    } while(Date.now()<deadline);
+    console.log(JSON.stringify({...result, window_shown:shown, window_focused:focused}));
+    win.destroy();
+    return;
   }
   await win.loadURL(url.href);
   if (login) return;

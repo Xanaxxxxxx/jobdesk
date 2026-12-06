@@ -1,4 +1,6 @@
-# BOSS 直聘 MCP
+# JobDesk
+
+JobDesk 将 BOSS 招聘对话和飞书招聘表格、投递记录整合到同一个 Codex 插件。按下文安装后运行 `jobdesk connect codex`。批次工具可筛选职位、按小时和每日上限预留名额，并按来源统计已确认与待核实的操作。BOSS 使用 Electron，飞书技能使用已登录的 Chrome。飞书记录保存在 `~/Library/Application Support/Feishu Applications/`，可在其中的 `profile.json` 设置 `{"resume":"/绝对路径/简历.pdf"}`；可选的 `form_replacements` 字典用于替换表格措辞。
 
 在 macOS 上让 Codex 搜深圳实习、读取招聘者对话。首次在独立的 Electron 窗口扫码，之后搜索、职位详情、聊天、草稿、发送与打招呼均在隐藏 Electron 窗口中执行，用完退出。
 
