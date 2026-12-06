@@ -8,3 +8,5 @@ electron-profile/
 *.sqlite3*
 *.jsonl
 *.log
+http-token
+.http-token-*

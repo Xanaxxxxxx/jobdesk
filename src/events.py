@@ -28,6 +28,7 @@ from starlette.requests import Request
 from starlette.responses import JSONResponse, Response
 from starlette.routing import Route
 
+from local_auth import service_token
 import server as boss
 from fastmcp.tools.tool import FunctionTool
 
@@ -373,6 +374,9 @@ async def dispatch(method,p):
 
 async def endpoint(request: Request):
     started = time.perf_counter()
+    supplied = request.headers.getlist("authorization")
+    if len(supplied) != 1 or not hmac.compare_digest(supplied[0].encode("latin-1"), request.app.state.authorization):
+        return Response(status_code=401, headers={"WWW-Authenticate":"Bearer"})
     if request.method == "GET":
         return Response(status_code=405)
     if request.headers.get("origin"):
@@ -428,6 +432,7 @@ async def endpoint(request: Request):
 
 @asynccontextmanager
 async def lifespan(app):
+    app.state.authorization = ("Bearer " + service_token(DATA)).encode("ascii")
     init_state()
     task=asyncio.create_task(worker())
     try: yield

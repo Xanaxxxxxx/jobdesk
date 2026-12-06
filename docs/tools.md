@@ -12,7 +12,7 @@ Use electron_read for background reading. A login_required or verification_requi
 
 ## Event service
 
-Run `./bin/boss-mcp events` and keep it running while monitoring. It listens on `127.0.0.1:18797/mcp`; set `BOSS_PORT` to choose another port. Local stdio queries work independently. For Dot, connect the endpoint through your own owner-restricted managed runtime. The loopback endpoint has no remote-client authentication and must remain private.
+Run `./bin/boss-mcp events` and keep it running while monitoring. It listens on `127.0.0.1:18797/mcp`; set `BOSS_PORT` to choose another port. Local stdio queries work independently. For Dot, connect the endpoint through your own owner-restricted managed runtime. Every HTTP request requires an Authorization header with the Bearer token stored in the owner-only http-token file in the data directory. Keep this endpoint private. For a managed tunnel with stdio support, set its MCP command to the absolute path of src/tunnel_stdio.py. It reads the credential locally and forwards requests to the service. Set BOSS_DATA_DIR and BOSS_PORT consistently for both processes. To rotate the token, stop both processes, remove http-token, then start the event service before restarting the tunnel.
 
 The HTTP adapter supports tools/list, tools/call and the events/list, events/subscribe and events/unsubscribe extension. A compatible subscriber supplies an HTTPS webhook and handles callback verification and signed delivery. Call monitor_status on this adapter to check active_subscriptions, last_successful_scan and scan_error. Mutating sends on the HTTP adapter require a request_id; reuse the same ID when checking the outcome of an uncertain call.
 
