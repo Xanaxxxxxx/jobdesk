@@ -1,0 +1,10 @@
+.venv/
+node_modules/
+__pycache__/
+*.py[cod]
+.DS_Store
+.env*
+electron-profile/
+*.sqlite3*
+*.jsonl
+*.log

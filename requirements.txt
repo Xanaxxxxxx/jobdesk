@@ -1,0 +1,6 @@
+fastmcp==2.14.7
+pyobjc-framework-ApplicationServices==13.1
+pyobjc-framework-Cocoa==13.1
+httpx==0.29.0
+starlette==1.10.0
+uvicorn==0.55.0

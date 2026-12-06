@@ -1,0 +1,9 @@
+#!/bin/sh
+set -eu
+root=$(CDPATH='' cd -- "$(dirname -- "$0")/.." && pwd)
+case "${1:-stdio}" in
+  login) exec "$root/node_modules/electron/dist/Electron.app/Contents/MacOS/Electron" "$root/src/boss-electron.cjs" login ;;
+  stdio) exec "$root/.venv/bin/python" "$root/src/stdio_server.py" ;;
+  events) exec "$root/.venv/bin/python" "$root/src/events.py" ;;
+  *) echo "Usage: boss-mcp [login|stdio|events]" >&2; exit 2 ;;
+esac
