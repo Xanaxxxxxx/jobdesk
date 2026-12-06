@@ -3,7 +3,7 @@
   "version": "0.5.1",
   "description": "Local BOSS Zhipin and Feishu recruiting tools for macOS.",
   "license": "MIT",
-  "repository": "https://github.com/Xanaxxxxxx/boss-zhipin-mcp",
+  "repository": "https://github.com/Xanaxxxxxx/jobdesk",
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",
   "interface": {

@@ -11,8 +11,8 @@ A local macOS MCP server for searching internships and reading recruiter convers
 Install Python 3.12, Node.js 22.12+ with npm, Git and the Codex CLI. On macOS:
 
 ```sh
-git clone https://github.com/Xanaxxxxxx/boss-zhipin-mcp.git
-cd boss-zhipin-mcp
+git clone https://github.com/Xanaxxxxxx/jobdesk.git
+cd jobdesk
 ./install.sh
 ./bin/boss-mcp login
 ```

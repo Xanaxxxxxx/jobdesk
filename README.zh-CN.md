@@ -9,8 +9,8 @@ JobDesk 将 BOSS 招聘对话和飞书招聘表格、投递记录整合到同一
 准备 Python 3.12、Node.js 22.12+（含 npm）、Git 和 Codex CLI，然后执行：
 
 ```sh
-git clone https://github.com/Xanaxxxxxx/boss-zhipin-mcp.git
-cd boss-zhipin-mcp
+git clone https://github.com/Xanaxxxxxx/jobdesk.git
+cd jobdesk
 ./install.sh
 ./bin/boss-mcp login
 ```
