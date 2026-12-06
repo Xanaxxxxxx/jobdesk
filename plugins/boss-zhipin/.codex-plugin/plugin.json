@@ -1,0 +1,15 @@
+{
+  "name": "boss-zhipin",
+  "version": "0.2.0",
+  "description": "Search internships and read BOSS 直聘 conversations on macOS.",
+  "license": "MIT",
+  "repository": "https://github.com/Xanaxxxxxx/boss-zhipin-mcp",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "BOSS 直聘",
+    "shortDescription": "搜尋實習、讀取招聘對話與打招呼",
+    "category": "Productivity",
+    "defaultPrompt": ["幫我找深圳的實習職位", "看看最近有哪些招聘者對話"]
+  }
+}

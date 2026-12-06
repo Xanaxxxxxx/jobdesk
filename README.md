@@ -15,12 +15,13 @@ cd boss-zhipin-mcp
 ./bin/boss-mcp login
 ```
 
-Scan the QR code in the BOSS window and complete any verification requested by the site. Close the login window after the inbox or jobs page loads. Then register the local server:
+Scan the QR code in the BOSS window and complete any verification requested by the site. Close the login window after the inbox or jobs page loads. Then install the bundled Codex plugin:
 
 ```sh
-codex mcp add boss-zhipin -- "$PWD/bin/boss-mcp" stdio
-codex mcp list
+./bin/boss-mcp connect codex
 ```
+
+The installer links `boss-mcp` into `~/.local/bin`. If that directory is on your PATH you can use `boss-mcp connect codex` from any directory. Keep this checkout in place. After upgrading it, rerun the installer and connection command. The command migrates the exact manual v0.1.x registration for this checkout after verifying the plugin is enabled. Custom entries are preserved. Set `BOSS_CODEX_BIN` to select a specific Codex executable with local marketplace support.
 
 Open a new Codex chat and ask: “Use electron_read to search Shenzhen internships for Python.” For chat history, ask for a conversation with a specific recruiter by their displayed name. Opening a conversation may mark it read.
 

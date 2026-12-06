@@ -13,12 +13,13 @@ cd boss-zhipin-mcp
 ./bin/boss-mcp login
 ```
 
-完成 BOSS 的扫码或拼图验证，等职位或消息页出现后关闭登录窗口。接着注册到 Codex：
+完成 BOSS 的扫码或拼图验证，等职位或消息页出现后关闭登录窗口。接着安装仓库自带的 Codex 插件：
 
 ```sh
-codex mcp add boss-zhipin -- "$PWD/bin/boss-mcp" stdio
-codex mcp list
+./bin/boss-mcp connect codex
 ```
+
+安装脚本会在 `~/.local/bin` 建立 `boss-mcp` 入口。该目录在 PATH 中时，可在任意目录运行 `boss-mcp connect codex`。请保留安装目录；更新后重新运行安装和连接命令。连接命令确认插件启用后，会迁移这个目录按 v0.1.x 文档创建的手动注册，保留有自定义配置的条目。可用 `BOSS_CODEX_BIN` 指定支持本地 marketplace 的 Codex 可执行文件。
 
 ## 使用示例
 

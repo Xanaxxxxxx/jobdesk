@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "boss-jobs": {
+      "command": "/bin/sh",
+      "args": ["-c", "exec \"$HOME/.local/bin/boss-mcp\" stdio"]
+    }
+  }
+}
