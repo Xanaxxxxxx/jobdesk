@@ -3,12 +3,12 @@
 | Tool | Purpose |
 | --- | --- |
 | electron_read | Use view=jobs with an optional keyword for up to 15 Shenzhen internship cards. Use inbox for loaded previews or history with an exact recruiter display name for loaded conversation text. |
-| search_jobs, list_jobs, open_job | Search by keyword and city in Chrome, read the currently displayed list or open a specific job ID. |
-| show_chats, list_chats, open_chat, read_chat | Prepare the Chrome inbox, list contacts, select an exact contact/company pair and read the selected conversation. |
+| search_jobs, list_jobs, open_job | Search by keyword and city in Electron, reuse the current search filters or open a specific job ID. |
+| show_chats, list_chats, open_chat, read_chat | Read the Electron inbox, list contacts, select an exact contact/company pair and read the selected conversation. |
 | set_draft, send_draft | Replace a matching draft or send the exact draft in the named conversation. |
 | start_chat | Start communication on a specific job after matching the company and position. BOSS may send the account's preset greeting immediately. |
 
-Use electron_read for background reading. A login_required or verification_required response means the operator must open the login window. page_not_ready indicates that the expected page content did not load before the timeout. Use Chrome tools for actions explicitly requested by the account owner.
+Use electron_read for background reading. A login_required or verification_required response means the operator must open the login window. page_not_ready indicates that the expected page content did not load before the timeout. All browser operations run in hidden Electron windows. Selecting a conversation applies to subsequent calls on the same MCP server. Drafts staged by that server can be restored into an empty matching editor until the server exits. A conflicting nonempty page draft blocks submission.
 
 ## Event service
 

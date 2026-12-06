@@ -1,6 +1,6 @@
 # BOSS Zhipin MCP
 
-A local macOS MCP server for searching internships and reading recruiter conversations on BOSS 直聘. Sign in once in a dedicated Electron window. The Electron reader then loads the website in a hidden window and exits after each query. Optional Chrome tools support reviewing a job, drafting a message and starting a conversation.
+A local macOS MCP server for searching internships and reading recruiter conversations on BOSS 直聘. Sign in once in a dedicated Electron window. All job and chat tools use hidden Electron windows, including job details, drafts, sending and first contact. Only the explicit login command opens a visible window.
 
 [简体中文安装与使用](README.zh-CN.md) · [Tools and event service](docs/tools.md) · [Privacy](PRIVACY.md)
 
@@ -30,8 +30,7 @@ Open a new Codex chat and ask: “Use electron_read to search Shenzhen internshi
 | Component | Role |
 | --- | --- |
 | Codex stdio server | Exposes job and chat tools to the local MCP client. |
-| Electron reader | Uses an isolated persistent login profile and reads the rendered BOSS jobs or chat page. Jobs default to Shenzhen internships. |
-| Chrome adapter | Uses macOS Accessibility and AppleScript for Chrome-only tools. Chrome needs its own BOSS login. These operations can bring a window forward. |
+| Electron browser | Shares an isolated persistent BOSS login across read and write operations. Search defaults to Shenzhen internships. |
 | Optional event service | Polls inbox previews while a subscription is active, stores a baseline in SQLite, and sends signed webhooks when a preview changes. |
 
 The release targets macOS. Website changes, expired sessions and BOSS verification can interrupt a query. This project is independent of BOSS 直聘. The local-first layout and separate login flow were inspired by [lms-cli](https://github.com/zs-andy/lms-cli).
